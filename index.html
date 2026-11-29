@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<meta name="description" content="Explore eight planets, their moons and the science behind them in an interactive 3D solar system.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Orbital — Solar System Explorer</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="Orbital home"><span class="brand-icon" data-icon="orbit"></span><span>orbital<span class="brand-dot">.</span></span></a>
+    <button id="guide" class="tool"><span data-icon="book"></span> <span>Field guide</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro" aria-labelledby="title">
+    <div><p class="eyebrow"><span></span> INTERACTIVE ATLAS</p><h1 id="title">Solar System<span>.</span></h1><p class="sub">Explore the worlds that orbit our Sun.</p></div>
+    <button class="tool overview" id="overview"><span data-icon="grid"></span> System overview</button>
+  </section>
+  <div class="workspace">
+    <section class="viewport" id="viewport" aria-label="Interactive solar system">
+      <canvas id="sky" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas><canvas id="overlay" aria-label="3D orbital view. Drag to rotate. Use the planet buttons below to select a world." role="img"></canvas>
+      <div class="scene-badge"><span class="status-dot"></span><span id="view-name">PLANETARY VIEW</span></div>
+      <div class="scene-tools" aria-label="Scene display">
+        <button class="square" id="trails" aria-label="Orbital trails" title="Orbital trails" aria-pressed="true" data-icon="orbit"></button>
+        <button class="square" id="labels" aria-label="Object labels" title="Object labels" aria-pressed="true" data-icon="tag"></button>
+        <button class="square" id="reset" aria-label="Reset camera" title="Reset camera" data-icon="focus"></button>
+      </div>
+      <div class="scene-hint"><span data-icon="move"></span> <span id="gesture-hint">Drag to rotate · Scroll or pinch to zoom</span></div>
+      <p id="render-error" hidden>3D graphics are unavailable in this browser. You can still browse every planet and its data below.</p>
+      <div class="playback">
+        <button class="pause" id="pause" title="Pause simulation" aria-label="Pause simulation" data-icon="pause"></button>
+        <div class="speed-control"><label for="speed">SIMULATION SPEED</label><input id="speed" type="range" min="0" max="6" value="2" step="1" aria-valuetext="1×"></div>
+        <output id="speed-value" for="speed">1×</output>
+        <span class="playback-divider"></span><span class="sim-status"><i></i><span id="playing">Running</span></span>
+      </div>
+    </section>
+    <aside id="panel" class="panel" aria-label="Planet information">
+      <div class="planet-heading">
+        <p id="planet-type" class="eyebrow"></p>
+        <div class="planet-title"><h2 id="planet-name"></h2><span id="planet-index"></span></div>
+        <p id="planet-desc"></p>
+      </div>
+      <div id="tabs" role="tablist" aria-label="Planet information sections">
+        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-content" data-tab="overview">Overview</button>
+        <button id="tab-world" role="tab" aria-selected="false" aria-controls="panel-content" data-tab="world" tabindex="-1">Environment</button>
+        <button id="tab-moons" role="tab" aria-selected="false" aria-controls="panel-content" data-tab="moons" tabindex="-1">Moons <span id="moon-count"></span></button>
+      </div>
+      <div id="panel-content" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+    </aside>
+  </div>
+  <section class="planet-dock" aria-labelledby="dock-title">
+    <div class="dock-heading"><h2 id="dock-title">Explore the planets</h2><span>INNER → OUTER</span></div>
+    <div class="planet-list" id="planet-list"></div>
+  </section>
+  <footer><span>Illustrative orbits and sizes · Measurements in the field guide</span><button class="link-button" id="sources">Data &amp; sources</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" class="square" aria-label="Close" data-icon="close" autofocus></button></div>
+  <div id="dialog-content"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
